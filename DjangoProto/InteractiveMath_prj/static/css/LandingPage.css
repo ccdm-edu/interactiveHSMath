@@ -31,9 +31,10 @@ div.home_expln {
 	 0%  {opacity: 0.0;}
 	 100%   {opacity: 1.0;}
 }
-/* make parts of header red, parts black, just like the logo */
+/* in spite of fact h1 is text align left, i want this piece to align center, so make it block to pull it out */
 span#homePageHeader {
-	color: red;
+  display: block;
+  text-align: center;
 }
 /* Removes default massive heading margins and styles the badge */
 h2.device-badge {

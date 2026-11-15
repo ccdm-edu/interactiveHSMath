@@ -34,11 +34,11 @@ class contactForm(forms.Form):
     )
 
     REASONS_TO_CONTACT = [
-        ('Legal', "problem with legal documents"),
+        ('Improvement', "suggested improvement"),
         ('Bug', 'website bug found'),
         ('Idea', 'idea for future'),
         ('ConceptError', 'error in learning materials'),
-        ('Improvement', "suggested improvement"),
+        ('Legal', "problem with legal documents"),
         ('Other', "something else..."),
     ]
     subject = forms.ChoiceField(choices=REASONS_TO_CONTACT)
