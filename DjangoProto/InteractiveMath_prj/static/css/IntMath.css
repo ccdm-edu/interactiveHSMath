@@ -313,7 +313,11 @@ a:hover:not(.dropdown-item):not(.nav-link) {
 p.AdvTopic_Expln, p.AdvTopic_ToDo { 
   display: none !important; 
 }
-
+/* sometimes want to show an eqtn in adv popup as centered text */
+.centered-line {
+  display: block;
+  text-align: center;
+}
 /* end of modal pages*/ 
 
 /******************* All pages, framework-free upper navigation bar utilities ***********************/ 
