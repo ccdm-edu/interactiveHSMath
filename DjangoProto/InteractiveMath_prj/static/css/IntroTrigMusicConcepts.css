@@ -21,7 +21,22 @@
 
 }
 /*************************Triggy explaining*********************************/
+/* header for page, need it to match style/font/weight of other pages in spite of fact
+this page doesn't use TrigPageSideBySide construct */
+#ReviewIntroHeader {
+  text-align: center;
 
+  font-family: 'Montserrat', system-ui, sans-serif;
+  
+  /* Sizing (Responsive using clamp) */
+  font-size: clamp(2rem, 5vw, 2.75rem); 
+  font-weight: 700;
+  line-height: 1.2;
+  
+  /* Styling & Polish */
+  letter-spacing: -0.02em; /* Tightens modern geometric fonts slightly */
+  color: #1E3A8A; /* Deep slate instead of harsh pure black */
+}
 /* This is the gif that will "explain" intro terms and rest of music-trig */
 #Initial_MCexplaining {
 	max-height: 300px;
@@ -70,6 +85,12 @@
 	display: block;
 	margin-left: auto;
 	margin-right: auto;
+}
+#ReviewConcepts {
+	/* center up on its own line */
+	display: block;
+	margin-left: auto;
+	margin-right: auto;	
 }
 /*******************Triggy done explaining, go to intro videos on key concepts ************************/
 
