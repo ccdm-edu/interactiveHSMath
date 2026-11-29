@@ -918,6 +918,10 @@ button:disabled {
   width: 330px; /* FIXED: Increased from 150px to match min-width below so table layout fits safely */ 
   display: block; /* Standard block behavior */ 
   text-align: left; /* Forces inline/inline-block content to the left */ 
+  position: relative; /* This "pins" the children to this container */ 
+  min-height: 90px; /* size needs to be calculable for flexbox */ 
+  min-width: 330px; /* box needs to be big enough for controls box when autodemo started */ 
+  z-index: 500; /* needs to be max value to sit all this on top */ 
 } 
 
 /* Target the SVG specifically to remove any centering */ 
@@ -940,16 +944,11 @@ button:disabled {
   margin-top: 10px;      /* Removes the huge default top gap */
   margin-bottom: 10px;   /* Removes the huge default bottom gap */
   line-height: 1.2;   /* Tightens up space between words*/
+  /* headers on pages sometimes need to wrap words...*/
+  white-space: normal;       /* Overrides the global nowrap with higher specificity*/
+  overflow-wrap: break-word; /* Allows long words/URLs to break gracefully */
 }
-
-/*************all pages, auto demo controls and starting image **********************/ 
-/* its there, but if the page wants it, must turn it on */ 
-#autoDemo { 
-  position: relative; /* This "pins" the children to this container */ 
-  min-height: 90px; /* size needs to be calculable for flexbox */ 
-  min-width: 330px; /* box needs to be big enough for controls box when autodemo started */ 
-  z-index: 500; /* needs to be max value to sit all this on top */ 
-} 
+/*************all pages, auto demo controls and starting image **********************/  
 
 /* image that says Start Here */ 
 #startAutoDemo.expertMode { 
@@ -1071,12 +1070,6 @@ h1, h2 {
   white-space: nowrap; 
   text-align: left;
 } 
-/* headers on pages sometimes need to wrap words...*/
-#side-content h1 {
-  white-space: normal;       /* Overrides the global nowrap with higher specificity*/
-  overflow-wrap: break-word; /* Allows long words/URLs to break gracefully */
-}
-
 
 /*****************container for expandable youtube videos, both summary and review pages *************/ 
 #video-resizable-container { 

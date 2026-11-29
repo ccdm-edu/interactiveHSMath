@@ -32,7 +32,8 @@
 }
 #ampCircLabel {
 	position: absolute;
-	left: var(--LABEL_X_VAL1);
+	/*user request to move this a little left*/
+	left: calc(var(--LABEL_X_VAL1) - 15px);
 	top: var(--LABEL_Y_VAL);
 }
 /* because the canvas with unit circle and two plots takes up so much space and overlaps...*/
@@ -58,7 +59,8 @@
 }
 #xyValueLabel {
 	position: absolute;
-	left: var(--LABEL_X_VAL2);
+	/*user request to move this to center over (x,y) */
+	left: calc(var(--LABEL_X_VAL2) + 20px);
 	top: var(--LABEL_Y_VAL);
 }
 #xyEqtn_x {

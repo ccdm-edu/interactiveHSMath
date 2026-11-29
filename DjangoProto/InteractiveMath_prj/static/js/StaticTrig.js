@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				xyExact: "$= " + ampStr + "(1, 0)$",
 				thetaRad: "$0$",
 				thetaDeg: "$0^\\circ$",
-				xyApproxDecimal: "= (" + amp + " , 0)",
+				xyApproxDecimal: "$= (" + amp + " , 0)$",
 
 			},
 			{
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				xyExact: "$= " + ampStr + "\\left( \\frac{\\sqrt{3}}{2}, \\frac{1}{2} \\right)$",
 				thetaRad: "$\\frac{\\mathrm\\pi}{6}$",
 				thetaDeg: "$30^\\circ$",
-				xyApproxDecimal: "= (" + roundFP(amp * Math.cos(Math.PI / 6), 3) + " , " + roundFP(amp * Math.sin(Math.PI / 6), 3) + ")",
+				xyApproxDecimal: "$= (" + roundFP(amp * Math.cos(Math.PI / 6), 3) + " , " + roundFP(amp * Math.sin(Math.PI / 6), 3) + ")$",
 			},
 			{
 				// 45 degrees
@@ -243,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				xyExact: "$= " + ampStr + "\\left( \\frac{\\sqrt{2}}{2} , \\frac{\\sqrt{2}}{2} \\right)$",
 				thetaRad: "$\\frac{\\mathrm\\pi}{4}$",
 				thetaDeg: "$45^\\circ$",
-				xyApproxDecimal: "= (" + roundFP(amp * Math.cos(Math.PI / 4), 3) + " , " + roundFP(amp * Math.sin(Math.PI / 4), 3) + ")",
+				xyApproxDecimal: "$= (" + roundFP(amp * Math.cos(Math.PI / 4), 3) + " , " + roundFP(amp * Math.sin(Math.PI / 4), 3) + ")$",
 			},
 			{
 				// 60 degrees
@@ -256,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				xyExact: "$= " + ampStr + "\\left( \\frac{1}{2}, \\frac{\\sqrt{3}}{2} \\right)$",
 				thetaRad: "$\\frac{\\mathrm\\pi}{3}$",
 				thetaDeg: "$60^\\circ$",
-				xyApproxDecimal: "= (" + roundFP(amp * Math.cos(Math.PI / 3), 3) + " , " + roundFP(amp * Math.sin(Math.PI / 3), 3) + ")",
+				xyApproxDecimal: "$= (" + roundFP(amp * Math.cos(Math.PI / 3), 3) + " , " + roundFP(amp * Math.sin(Math.PI / 3), 3) + ")$",
 			},
 			{
 				// 90 degrees
@@ -268,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				xyExact: "$= " + ampStr + "(0, 1)$",
 				thetaRad: "$\\frac{\\mathrm\\pi}{2}$",
 				thetaDeg: "$90^\\circ$",
-				xyApproxDecimal: "= (0 , " + amp + ")",
+				xyApproxDecimal: "$= (0 , " + amp + ")$",
 			},
 			{
 				// 120 degrees
@@ -281,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				xyExact: "$= " + ampStr + "\\left( -\\frac{1}{2}, \\frac{\\sqrt{3}}{2} \\right)$",
 				thetaRad: "$\\frac{2\\mathrm\\pi}{3}$",
 				thetaDeg: "$120^\\circ$",
-				xyApproxDecimal: "= (" + roundFP(amp * Math.cos((2 * Math.PI) / 3), 3) + " , " + roundFP(amp * Math.sin((2 * Math.PI) / 3), 3) + ")",
+				xyApproxDecimal: "$= (" + roundFP(amp * Math.cos((2 * Math.PI) / 3), 3) + " , " + roundFP(amp * Math.sin((2 * Math.PI) / 3), 3) + ")$",
 			},
 			{
 				// 135 degrees
@@ -294,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				xyExact: "$= " + ampStr + "\\left( -\\frac{\\sqrt{2}}{2} , \\frac{\\sqrt{2}}{2} \\right)$",
 				thetaRad: "$\\frac{3\\mathrm\\pi}{4}$",
 				thetaDeg: "$135^\\circ$",
-				xyApproxDecimal: "= (" + roundFP(amp * Math.cos(3 * Math.PI / 4), 3) + " , " + roundFP(amp * Math.sin(3 * Math.PI / 4), 3) + ")",
+				xyApproxDecimal: "$= (" + roundFP(amp * Math.cos(3 * Math.PI / 4), 3) + " , " + roundFP(amp * Math.sin(3 * Math.PI / 4), 3) + ")$",
 
 			},
 			{
@@ -308,7 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				xyExact: "$= " + ampStr + "\\left( -\\frac{\\sqrt{3}}{2}, \\frac{1}{2} \\right)$",
 				thetaRad: "$\\frac{5\\mathrm\\pi}{6}$",
 				thetaDeg: "$150^\\circ$",
-				xyApproxDecimal: "= (" + roundFP(amp * Math.cos(5 * Math.PI / 6), 3) + " , " + roundFP(amp * Math.sin(5 * Math.PI / 6), 3) + ")",
+				xyApproxDecimal: "$= (" + roundFP(amp * Math.cos(5 * Math.PI / 6), 3) + " , " + roundFP(amp * Math.sin(5 * Math.PI / 6), 3) + ")$",
 			},
 			{
 				// 180 degrees
@@ -320,7 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				xyExact: "$= " + ampStr + "(-1, 0)$",
 				thetaRad: "$\\mathrm\\pi$",
 				thetaDeg: "$180^\\circ$",
-				xyApproxDecimal: "= ( -" + amp + " , " + "0)",
+				xyApproxDecimal: "$= ( -" + amp + " , " + "0)$",
 			},
 			{
 				// 210 degrees
@@ -333,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				xyExact: "$= " + ampStr + "\\left( -\\frac{\\sqrt{3}}{2}, -\\frac{1}{2} \\right)$",
 				thetaRad: "$\\frac{7\\mathrm\\pi}{6}$",
 				thetaDeg: "$210^\\circ$",
-				xyApproxDecimal: "= (" + roundFP(amp * Math.cos(7 * Math.PI / 6), 3) + " , " + roundFP(amp * Math.sin(7 * Math.PI / 6), 3) + ")",
+				xyApproxDecimal: "$= (" + roundFP(amp * Math.cos(7 * Math.PI / 6), 3) + " , " + roundFP(amp * Math.sin(7 * Math.PI / 6), 3) + ")$",
 			},
 			{
 				// 225 degrees
@@ -346,7 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				xyExact: "$= " + ampStr + "\\left( -\\frac{\\sqrt{2}}{2} , -\\frac{\\sqrt{2}}{2} \\right)$",
 				thetaRad: "$\\frac{5\\mathrm\\pi}{4}$",
 				thetaDeg: "$225^\\circ$",
-				xyApproxDecimal: "= (" + roundFP(amp * Math.cos(5 * Math.PI / 4), 3) + " , " + roundFP(amp * Math.sin(5 * Math.PI / 4), 3) + ")",
+				xyApproxDecimal: "$= (" + roundFP(amp * Math.cos(5 * Math.PI / 4), 3) + " , " + roundFP(amp * Math.sin(5 * Math.PI / 4), 3) + ")$",
 			},
 			{
 				// 240 degrees
@@ -359,7 +359,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				xyExact: "$= " + ampStr + "\\left( -\\frac{1}{2}, -\\frac{\\sqrt{3}}{2} \\right)$",
 				thetaRad: "$\\frac{4\\mathrm\\pi}{3}$",
 				thetaDeg: "$240^\\circ$",
-				xyApproxDecimal: "= (" + roundFP(amp * Math.cos(4 * Math.PI / 3), 3) + " , " + roundFP(amp * Math.sin(4 * Math.PI / 3), 3) + ")",
+				xyApproxDecimal: "$= (" + roundFP(amp * Math.cos(4 * Math.PI / 3), 3) + " , " + roundFP(amp * Math.sin(4 * Math.PI / 3), 3) + ")$",
 			},
 			{
 				// 270 degrees
@@ -371,7 +371,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				xyExact: "$= " + ampStr + "(0, -1)$",
 				thetaRad: "$\\frac{3\\mathrm\\pi}{2}$",
 				thetaDeg: "$270^\\circ$",
-				xyApproxDecimal: "= (0 , " + -amp + ")",
+				xyApproxDecimal: "$= (0 , " + -amp + ")$",
 			},
 			{
 				// 300 degrees
@@ -384,7 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				xyExact: "$= " + ampStr + "\\left( \\frac{1}{2}, -\\frac{\\sqrt{3}}{2} \\right)$",
 				thetaRad: "$\\frac{5\\mathrm\\pi}{3}$",
 				thetaDeg: "$300^\\circ$",
-				xyApproxDecimal: "= (" + roundFP(amp * Math.cos(5 * Math.PI / 3), 3) + " , " + roundFP(amp * Math.sin(5 * Math.PI / 3), 3) + ")",
+				xyApproxDecimal: "$= (" + roundFP(amp * Math.cos(5 * Math.PI / 3), 3) + " , " + roundFP(amp * Math.sin(5 * Math.PI / 3), 3) + ")$",
 			},
 			{
 				// 315 degrees
@@ -397,7 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				xyExact: "$= " + ampStr + "\\left( \\frac{\\sqrt{2}}{2} , -\\frac{\\sqrt{2}}{2} \\right)$",
 				thetaRad: "$\\frac{7\\mathrm\\pi}{4}$",
 				thetaDeg: "$315^\\circ$",
-				xyApproxDecimal: "= (" + roundFP(amp * Math.cos(7 * Math.PI / 4), 3) + " , " + roundFP(amp * Math.sin(7 * Math.PI / 4), 3) + ")",
+				xyApproxDecimal: "$= (" + roundFP(amp * Math.cos(7 * Math.PI / 4), 3) + " , " + roundFP(amp * Math.sin(7 * Math.PI / 4), 3) + ")$",
 
 			},
 			{
@@ -411,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				xyExact: "$= " + ampStr + "\\left( \\frac{\\sqrt{3}}{2}, -\\frac{1}{2} \\right)$",
 				thetaRad: "$\\frac{11\\mathrm\\pi}{6}$",
 				thetaDeg: "$330^\\circ$",
-				xyApproxDecimal: "= (" + roundFP(amp * Math.cos(11 * Math.PI / 6), 3) + " , " + roundFP(amp * Math.sin(11 * Math.PI / 6), 3) + ")",
+				xyApproxDecimal: "$= (" + roundFP(amp * Math.cos(11 * Math.PI / 6), 3) + " , " + roundFP(amp * Math.sin(11 * Math.PI / 6), 3) + ")$",
 
 			}
 		];
@@ -604,7 +604,8 @@ document.addEventListener('DOMContentLoaded', () => {
 		let deltaY_Pt = (y2Graph - y1Circ) / NUM_ANIMATION_SIN_COS;
 		let deltaY_Ax = (y2Axis - y1Axis) / NUM_ANIMATION_SIN_COS;
 
-		for (let i = 1; i <= NUM_ANIMATION_SIN_COS; i++) {
+		//The first point is the triangle because users want a longer delay from click to starting animation
+		for (let i = 0; i <= NUM_ANIMATION_SIN_COS; i++) {
 			line = {
 				"begin_x": Math.round(x1Axis + i * deltaX_Ax),
 				"begin_y": Math.round(y1Axis + i * deltaY_Ax),
@@ -622,13 +623,14 @@ document.addEventListener('DOMContentLoaded', () => {
 	}
 
 	//***********************************
-	// After user clicks yellow dot, and the arrays sinLineMovement and cosLineMovement are filled in (making doAnimation true), 
+	// After user clicks yellow dot, and the arrays sinLineMovement and cosLineMovement are filled in, animation begins, 
 	// this code runs every x ms.  When the array is exhausted, the array is destroyed for possible later refilling
 	//***********************************
-	let doAnimation = false;
-	let ind = 0;
-	setInterval(function() {
-		if (doAnimation) {
+	let triangleMotion = null;  // start out, timer is off, no animation
+	function startTriangleAnimation(){
+		let ind = 0;
+		if (null != triangleMotion) return;  // something is wrong, timer still running, leave
+		triangleMotion = setInterval(function() {
 			// wont start till both line arrays are ready
 			ctxExpandableUnitCircle.putImageData(preAnimatePlot, 0, 0);
 			// place the sine line
@@ -646,17 +648,18 @@ document.addEventListener('DOMContentLoaded', () => {
 			ctxExpandableUnitCircle.lineTo(cosLineMovement[ind].end_x, cosLineMovement[ind].end_y);
 			ctxExpandableUnitCircle.stroke();
 			ind++;
-			if (sinLineMovement.length == ind) {
-				doAnimation = false;
+			if (sinLineMovement.length  == ind) {
+				// clear out animation for next one
+				clearInterval(triangleMotion);
+				triangleMotion = null;  
 				// we are done with this animation array, empty it and reset counter
 				sinLineMovement = [];
 				cosLineMovement = [];
 				ind = 0;
 			}
-		}
-
-	}, 500); // every 500 ms, move the animation
-
+	
+		}, 500); // every 500 ms, move the animation
+	}
 	//*********************************** 
 	// this code is used as user interacts with the yellow dots on main circle 
 	//*********************************** 
@@ -691,7 +694,15 @@ document.addEventListener('DOMContentLoaded', () => {
 			Object.freeze(pos);
 			let cntr = 0;
 
-			schoolAngles.forEach(dot => {
+			schoolAngles.some(dot => { // searches all dots till it runs across a true (really a break)
+				if (triangleMotion != null){
+					//an animation is already running, abort it for this new one
+					clearInterval(triangleMotion);
+					triangleMotion = null;  
+					// we are done with old animation array, empty it and reset counter
+					sinLineMovement = [];
+					cosLineMovement = [];
+				}
 				// not sure yet which dot the user clicked on, must search all 
 				if (isInside(pos, dot, DOT_RADIUS)) {
 					// once user has figured this all out, hide the obvious help 
@@ -711,7 +722,12 @@ document.addEventListener('DOMContentLoaded', () => {
 						ctxExpandableUnitCircle.strokeStyle = 'black';
 						ctxExpandableUnitCircle.fillStyle = 'black';
 						ctxExpandableUnitCircle.font = '20px Arial';
-						ctxExpandableUnitCircle.fillText("r", CIRC_X0 + (dot.x - CIRC_X0) / 2 - 10, CIRC_Y0 + (dot.y - CIRC_Y0) / 2);
+						if (dot.y != CIRC_Y0){
+							ctxExpandableUnitCircle.fillText("r", CIRC_X0 + (dot.x - CIRC_X0) / 2 - 15, CIRC_Y0 + (dot.y - CIRC_Y0) / 2 + 7);
+						} else {
+							// on x axis, need to move it up
+							ctxExpandableUnitCircle.fillText("r", CIRC_X0 + (dot.x - CIRC_X0) / 2 - 15, CIRC_Y0 - 7);
+						}
 						ctxExpandableUnitCircle.stroke();
 						ctxExpandableUnitCircle.closePath();
 
@@ -744,7 +760,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						ctxExpandableUnitCircle.strokeStyle = 'green';
 						ctxExpandableUnitCircle.fillStyle = 'green';
 						ctxExpandableUnitCircle.font = '20px Arial';
-						ctxExpandableUnitCircle.fillText(THETA, CIRC_X0 + ANGLE_IND, CIRC_Y0 - ANGLE_IND / 4);
+						if (dot.angleRad != 0){ // if angle is zero, cant draw the arc anyway
+							ctxExpandableUnitCircle.fillText(THETA, CIRC_X0 + ANGLE_IND, CIRC_Y0 - ANGLE_IND / 4);
+						}
 						ctxExpandableUnitCircle.stroke();
 						ctxExpandableUnitCircle.closePath();
 					}
@@ -790,7 +808,8 @@ document.addEventListener('DOMContentLoaded', () => {
 					animate_circ2graph("cos", CIRC_X0, CIRC_Y0, dot.x, CIRC_Y0, cntr);
 
 					//console.log("sin length is " + sinLineMovement.length + "cosine len is " + cosLineMovement.length) 
-					doAnimation = true;
+					startTriangleAnimation();
+					return true;  // no need to search through rest of dots, we found the clicked one, break out of loop
 				}
 				cntr = cntr + 1;
 			});
