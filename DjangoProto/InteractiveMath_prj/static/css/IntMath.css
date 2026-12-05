@@ -33,10 +33,6 @@
   } 
 } 
 
-.main-content { 
-  padding: 24px; 
-} 
-
 /****************All pages, subtopic section on left side***************************/ 
 /* change text/color/font for subtopics header off to the side */ 
 p#headerForSubtopics { 
@@ -1126,8 +1122,14 @@ h1, h2 {
   min-height: 100dvh; /* Prevents iPad Safari toolbars from pushing footer down */
 }
 .main-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+ /* min-width: 1000px;     /* Prevents Firefox/Chrome center-offset drift on narrow screens */
   flex: 1; /* Expands to fill space, pushing footer down */
-}
+  padding: 24px; 
+  align-items: center; /* Fixes cross-browser horizontal centering */
+} 
 .Site-footer {
   width: 100%;
   padding: 20px 0;
