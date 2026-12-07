@@ -792,8 +792,10 @@ document.addEventListener('DOMContentLoaded', () => {
 					$('#theta')?.html(`$${cleanThetaTex}\\text{ rad} = ${cleanThetaDegTex}$`);
 					
 					// EXPLICIT SYNC KATEX TRIGGER: Re-renders formulas instantaneously
-					const $equationContainer = $('#equationContainer');
-					renderMathInElement($equationContainer || document.body, { 
+					// Pass the parent #CircleValues DOM node so BOTH #equationContainer AND #theta get rendered
+					const circleValuesEl = $('#CircleValues')[0] || document.body;
+					
+					renderMathInElement(circleValuesEl, { 
 					  delimiters: [{ left: '$', right: '$', display: false }], 
 					  throwOnError: false 
 					});

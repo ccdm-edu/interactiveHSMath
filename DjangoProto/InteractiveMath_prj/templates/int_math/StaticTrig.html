@@ -57,29 +57,39 @@
     
 {% block body_block %}
 
-	<div id="CircleValues">	
-    	<label id="ampCircLabel"><b>Amplitude (r)</b></label>
-    	<div id="ampCircLocation">
-	    	<!-- Stripped old Bootstrap custom-select wrapper class -->
-	    	<select name="ampCirc" id="ampCirc">
-			    <option value="0.8">0.8</option>
-			    <option value="0.9">0.9</option>
-			    <option value="1.0" selected>1.0</option>
-	            <option value="1.1">1.1</option>
-	    	</select> 
-	    </div>
-	    <p id="unitCircNotify">Unit Circle</p> 
-	    
-	    <div id="equationContainer">
-			<label id="xyValueLabel"><b>(x,y)</b></label>
-			<p id="xyEqtn_x"></p><p id="xyEqtn_y"></p>
+	<div id="CircleValues">
+		<!-- Column 1: Amplitude  -->
+		<div class="value-col">
+			<label id="ampCircLabel" for="ampCirc"><b>Amplitude (r)</b></label>
+			<div id="ampCircLocation">
+				<select name="ampCirc" id="ampCirc">
+					<option value="0.8">0.8</option>
+					<option value="0.9">0.9</option>
+					<option value="1.0" selected>1.0</option>
+					<option value="1.1">1.1</option>
+				</select>
+			</div>
+			<p id="unitCircNotify">Unit Circle</p>
+		</div>
+	
+		<!-- Column 2: (x, y) -->
+		<div id="equationContainer" class="value-col">
+			<label id="xyValueLabel"><b>(x, y)</b></label>
+			<div class="xy-row">
+				<p id="xyEqtn_x"></p>
+				<p id="xyEqtn_y"></p>
+			</div>
 			<p id="xyFilledIn"></p>
-			<!-- Transformed old data tooltips into stable standard cross-browser title tags -->
 			<p id="xyExactValue" title="Exact Value of (x,y)"></p>
 			<p id="xyValueDecimal" title="Decimal Approx of (x,y)"></p>
-			<label id="thetaLabel"><b>&#952</b></label>
-			<p id="theta">  </p>
 		</div>
+	
+		<!-- Column 3: Theta  -->
+		<div class="value-col">
+			<label id="thetaLabel"><b>&#952;</b></label>
+			<p id="theta"></p>
+		</div>
+	
 	</div>
 
 	<div id="Canvas_STrig">

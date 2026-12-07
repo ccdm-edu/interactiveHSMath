@@ -141,6 +141,8 @@ a:hover:not(.dropdown-item):not(.nav-link) {
 #AdvancedTopicLink {
 	display: inline-block; /* Allows vertical margins to work on an anchor <a>*/
 	margin-bottom: 10px;  /* give some breathing room to the top link */
+	align-self: flex-start;  /* left align*/
+	margin-left: 10px;
 }
 #AdvancedTopics {
   display: none; /* Let the element hide cleanly by default when closed */
@@ -1125,9 +1127,7 @@ h1, h2 {
   display: flex;
   flex-direction: column;
   width: 100%;
- /* min-width: 1000px;     /* Prevents Firefox/Chrome center-offset drift on narrow screens */
   flex: 1; /* Expands to fill space, pushing footer down */
-  padding: 24px; 
   align-items: center; /* Fixes cross-browser horizontal centering */
 } 
 .Site-footer {

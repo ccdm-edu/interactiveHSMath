@@ -26,86 +26,54 @@
 }
 
 /************Params that define circle***************/
-/* arrange all the parms that feed into or get info out of circle */
+/* 3-column layout that automatically sizes to its content */
 #CircleValues {
-	position: relative;
+  display: grid;
+  /* Every column hugs its exact content width—no extra empty space */
+  grid-template-columns: max-content max-content max-content;
+  gap: 1.5rem; /* Adjust this value to control exact spacing between columns */
+  width: fit-content;
+  max-width: 50%; /* Still caps the block within the left half of the screen */
+  align-self: flex-start;
+  padding: 1rem;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10;
 }
-#ampCircLabel {
-	position: absolute;
-	/*user request to move this a little left*/
-	left: calc(var(--LABEL_X_VAL1) - 15px);
-	top: var(--LABEL_Y_VAL);
-}
-/* because the canvas with unit circle and two plots takes up so much space and overlaps...*/
-/* need to ensure select box for amplitude is on top (max z) so users can input values, else up/down arrows and input not active, just visible*/
-#equationContainer{
-	font-size: 15px;
-}
-#equationContainer label,
-#ampCircLabel
-{
-	font-size: 20px;
-}
-#ampCircLocation {
-	position: absolute;
-	left: var(--LABEL_X_VAL1);
-	top: 30px;
-	z-index: 9;
-}
-#unitCircNotify{
-	position: absolute;
-	left: var(--LABEL_X_VAL1);
-	top: 40px;
-}
-#xyValueLabel {
-	position: absolute;
-	/*user request to move this to center over (x,y) */
-	left: calc(var(--LABEL_X_VAL2) + 20px);
-	top: var(--LABEL_Y_VAL);
-}
-#xyEqtn_x {
-	position: absolute;
-	left: var(--LABEL_X_VAL2);
-	top: var(--VALUE_Y_1);
-	color: blue;
-}
-#xyEqtn_y {
-	position: absolute;
-	left: calc(var(--LABEL_X_VAL2) + 95px);
-	top: var(--VALUE_Y_1);
-	color: red;
-}
-#xyFilledIn {
-	position: absolute;
-	left: var(--LABEL_X_VAL2);
-	top: var(--VALUE_Y_2);
-}
-/* because the canvas with unit circle and two plots takes up so much space and overlaps...*/
-/* need high z index so the tooltip comes to the top and is visible on hover */
-#xyExactValue {
-	position: absolute;
-	left: var(--LABEL_X_VAL2);
-	top:  var(--VALUE_Y_3);
-	z-index: 9;
-}
-/* because the canvas with unit circle and two plots takes up so much space and overlaps...*/
-/* need high z index so the tooltip comes to the top and is visible on hover */
-#xyValueDecimal {
-	position: absolute;
-	left: var(--LABEL_X_VAL2);
-	top:  var(--VALUE_Y_4);
-	z-index: 9;
-}
-#thetaLabel {
-	position: absolute;
-	left: var(--LABEL_X_VAL3);
-	top: var(--LABEL_Y_VAL);
-}
-#theta {
-	position: absolute;
-	left: var(--LABEL_X_VAL3);
-	top: var(--VALUE_Y_1);
 
+.value-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+#CircleValues p {
+  margin: 0;
+  min-height: 1.2em;
+  white-space: nowrap;
+}
+
+#equationContainer {
+  font-size: 15px;
+}
+
+#CircleValues label {
+  font-size: 20px;
+  margin-bottom: 0.25rem;
+  white-space: nowrap; /* Prevents "Amplitude (r)" from wrapping onto two lines */
+}
+
+.xy-row {
+  display: flex;
+  gap: 1rem;
+}
+
+#xyEqtn_x {
+  color: blue;
+}
+
+#xyEqtn_y {
+  color: red;
 }
 
 /************Holds the circle drawings and help and animation***************/
@@ -113,6 +81,7 @@
 size of children since it can no longer compute on its own*/
 #Canvas_STrig {
 	position: relative;
+	top: -170px;  /* want to sit side by side on equations*/
 	width: 1050px; /* Matches HTML width of canvas*/
 	height: 650px; /* Force the parent to take up space in document flow */
 }

@@ -33,7 +33,7 @@
 	height: 180px;
 /*	margin: 0 auto; */
 	overflow: hidden; 
-	transform: translateX(-95px); /* Only affects this page's scale */  
+	transform: translateX(-40px); /* Only affects this page's scale */  
 }
 /* Initial instructions for user with animation */
 #initialInstrMusicTrigIntro.newbieMode{
@@ -201,7 +201,7 @@
 	height: 400px;
 	width: 650px;
     margin: 10px auto; /* Let parent's align-items: center handle horizontal centering */
-    transform: translateX(-95px); /* Only affects this page's scale */
+    transform: translateX(-40px); /* Only affects this page's scale */
 }
 #PitchGraph{
 	position: absolute;
