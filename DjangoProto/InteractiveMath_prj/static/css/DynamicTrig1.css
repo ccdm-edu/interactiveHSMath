@@ -23,8 +23,10 @@
 /* this is the parent for a series of controls/labels */
 #CircleValues_DT1 {
 	position: relative;
-	left: 0px;
 	top: var(--CANVAS_TOP);
+	width: 430px; 
+	height: 100px;
+	transform: translateX(-250px); /* Only affects this page's scale */  
 }
 /* these are the children of CircleValues_DT1 */
 /* these button z-index must outrank the todo/expln box so it can be active */
@@ -93,8 +95,10 @@ means we mus set explicitely.  Need absolute posltion to allow overlap*/
 #UnitCircleAndGraphCanvas{
 	position: relative;
 	left: 0px;
-	top: var(--CANVAS_TOP);
+	top: -100px;
 	height: 650px;  /*set to the tallest graph FreqChange_DT1 which sits side by side with AmpSinCosCircle_DT1 */
+	width: 1000px;
+	transform: translateX(40px); 
 }
 #AmpSinCosCircle_DT1{
 	 position: absolute;
