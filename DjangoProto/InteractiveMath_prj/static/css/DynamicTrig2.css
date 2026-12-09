@@ -13,14 +13,33 @@
  * ============================================================================
 */
 :root{
-	--GRAPH_CANVAS_TOP: -350px;  /* so it overlays on the right*/
 	--GRAPH_LABEL_TOP: 10px;
-	--GRAPH_LABEL_BOTTOM: 330px;
+	--GRAPH_LABEL_BOTTOM: 300px;
+}
+/* main-content tries to center items as 1 column on page but here there are really two columns*/
+.two-col-container {
+  display: grid;
+  /* Creates two equal-width columns */
+  grid-template-columns: 1fr 1fr; 
+  gap: 2rem; /* Space between the columns */
+  
+  /* Width controls so it doesn't stretch infinitely on wide screens */
+  width: 100%;
+  max-width: 1200px; 
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+}
+
+/* Stack into 1 column on mobile/tablet screens */
+@media (max-width: 768px) {
+  .two-col-container {
+    grid-template-columns: 1fr;
+  }
 }
 
 #Control_DT2 {
 	position: relative;
-	width: auto;
+	width: 600px;
 	height: 220px;
 }
 .EqtnTable_DT2{
@@ -56,39 +75,37 @@
 /* this is the parent for a series of controls/labels */
 #CircleValues_DT2 {
 	position: relative;
-	left: 0px;
-	top: 0px;
 	height: 70px;
+	width: 300px;
+	transform: translateX(270px);
 }
 /* arrange the freq input labels, slider, curr val*/
 #FreqLabel_DT2{
 	position: absolute;
-	left: 250px;
 	top: 0px;
 	white-space: nowrap;
 }
 #currFreqValSlide_DT2{
 	position: absolute;
-	left: 350px;
+	left: 100px;
 	top: 0px;
 	white-space: nowrap;
 }
 /* inputs must have max z index so they are user inputable, else they fall behind invisible canvas */
 #FreqSlider_DT2{
 	position: absolute;
-	left: 250px;
 	top: 20px;
 	z-index: 20;
 }
 #GoFreq_DT2{
 	position: absolute;
-	left: 400px;
+	left: 150px;
 	top: 10px;
 	z-index: 20;
 }
 #Clear_DT2{
 	position: absolute;
-	left: 500px;
+	left: 250px;
 	top: 10px;
 	z-index: 20;
 
@@ -136,44 +153,39 @@
   }
 }
 /***************************/
-/* create canvas for expandable unit circle, position = relative lets the footer float to bottom for all parent elements.
-We use negative value for top since we want some overlap*/
-#UnitCircleAndGraphCanvas_DT2{
-	position: relative;
-	height: 350px;
-}
+/* unit circle values*/
 #AmpSinCosCircle_DT2{
-	 position: absolute;
+	 position: relative;
 }
-/* this is the graph off to the right that needs to be on separate canvas since animations need to 
-clear and redraw at different times than the other canvas  We did position as absolute so if window too small
-it won't shove this to below the unit circle-- off to side prods user to expand screen */
+/* this is graph of sine values as functin of time */
+.graphWrapperDT2{
+  position: relative; /* Acts as the coordinate anchor (0,0 is top-left of this box) */
+  display: inline-block; /* Shrink-wraps the container tightly around the canvas */
+  width: 100%;
+  max-width: 600px; /* Match your canvas width if needed */	
+}
 #FreqChange_DT2{
-	 position: absolute;  
-	 top: var(--GRAPH_CANVAS_TOP);  /* overlay on other set*/
-	 left: 600px;
+  display: block; /* Removes the tiny default gap underneath canvas elements */
+  width: 100%;
+  height: auto; 
 }
 /* arrange label for two graphs*/
 /* arrange equation for chosen sine wave to be right over the graph */
 #sinEqtnLabelHI_DT2{
 	position: absolute;
-	top: calc(var(--GRAPH_CANVAS_TOP) + var(--GRAPH_LABEL_TOP));
-	left: 550px;
 	font-size: 20px;
 	font-weight: bold;
 }
 /* if freq too high, tell user we are removing samples for clarity, place between the graphs */
 #SubSampleNotice_DT2{
 	position: absolute;
-	top: -70px;
-	left: 850px; 
+	top: calc(var(--GRAPH_LABEL_BOTTOM) - 20px);
 	width: 250px;
 	color: DarkOrchid;
 }
 #sinEqtnLabelLO_DT2{
 	position: absolute;
-	top: calc(var(--GRAPH_CANVAS_TOP) + var(--GRAPH_LABEL_BOTTOM));
-	left: 550px;
+	top: var(--GRAPH_LABEL_BOTTOM);
 	font-size: 20px;
 	font-weight: bold;
 }

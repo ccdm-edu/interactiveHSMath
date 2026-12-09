@@ -26,7 +26,7 @@
 	top: var(--CANVAS_TOP);
 	width: 430px; 
 	height: 100px;
-	transform: translateX(-250px); /* Only affects this page's scale */  
+	transform: translateX(-250px); 
 }
 /* these are the children of CircleValues_DT1 */
 /* these button z-index must outrank the todo/expln box so it can be active */
