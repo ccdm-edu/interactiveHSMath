@@ -317,7 +317,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				phaseInRad = phaseInRad % TWO_PI_RAD;
 
 				$('#period_DT2')?.text(roundFP(currPeriod, 3).toString());
-				$('#UserNotices_DT2')?.text(`Period T = 1/f = 1/(${currFreq}Hz) = ${roundFP(currPeriod, 1)} sec as circled in purple on graphs`);
+				$('#UserNotices_DT2')?.html(`Period T = 1/f = 1/(${currFreq}Hz)<br> = ${roundFP(currPeriod, 1)} sec (purple circle)`);
 				(currFreq >= MAX_FREQ_ALLPT)?$('#SubSampleNotice_DT2').css("display","block"):$('#SubSampleNotice_DT2').css("display","none")
 				// draw a circle on the period T on the graph to right 
 				if (ctxFreqPlot) {

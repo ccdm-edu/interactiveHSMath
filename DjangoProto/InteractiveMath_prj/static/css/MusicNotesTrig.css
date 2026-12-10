@@ -38,7 +38,7 @@ input[type="range"] {
 /* This is the side by side controls 1. Music note 2.  Tone notes that fits under parent MusicNotesControl*/
 #MusicNotesToneControl {
 	position: relative;
-	left: var(--LEFT_EDGE_CONTROLS);   /* to get out of way of START HERE */
+	width: 550px;
 	height: var(--HEIGHT_MUSIC_NOTE_CTL);
 }
 
@@ -67,8 +67,9 @@ input[type="range"] {
 /* this chunk includes graph and the canvas below that shows periodicity */
 #GraphPlusPeriodMarkers{
     position:relative;
-    /*cannot calc height on its own since all pieces are absolute */
+    /*cannot calc height or width on its own since all pieces are absolute */
     height: calc(var(--HEIGHT_GRAPH) + var(--HEIGHT_PERIOD_EXPLN));
+    width: 800px;
 }
 /* plot out the waveforms mp3 and tone */
 #sinePlotLongWrapper{
