@@ -96,7 +96,7 @@ means we mus set explicitely.  Need absolute posltion to allow overlap*/
 	position: relative;
 	left: 0px;
 	top: -100px;
-	height: 650px;  /*set to the tallest graph FreqChange_DT1 which sits side by side with AmpSinCosCircle_DT1 */
+	height: 650px;  
 	width: 1000px;
 	transform: translateX(40px); 
 }
@@ -131,7 +131,7 @@ it won't shove this to below the unit circle-- off to side prods user to expand 
 }
 #sinEqtnLabelLO_DT1{
 	position: absolute;
-	top: calc(var(--GRAPH_LABEL_TOP) + 330px);
+	top: calc(var(--GRAPH_LABEL_TOP) + 340px);
 	left: 480px;
 	font-size: 20px;
 	font-weight: bold;

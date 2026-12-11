@@ -201,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	const MAX_AMP_AXIS = CIRC_RAD + 10;
 	const UPPER_Y_ORIGIN = 180;
 	const UPPER_X_ORIGIN = 60;
-	const LOWER_Y_ORIGIN = 500;
+	const LOWER_Y_ORIGIN = 520;
 	const LOWER_X_ORIGIN = 60;
 	const NUM_MAJOR_TICK = EXPIRATION_TIME_SEC/5; 
 
@@ -210,7 +210,11 @@ document.addEventListener('DOMContentLoaded', () => {
 	if (ctxFreqPlot) {
 		drawSineAxis(ctxFreqPlot, UPPER_X_ORIGIN, UPPER_Y_ORIGIN, 30, PIX_PER_MINOR_TICK, NUM_MAJOR_TICK);
 		drawSineAxis(ctxFreqPlot, LOWER_X_ORIGIN, LOWER_Y_ORIGIN, 3, PIX_PER_MINOR_TICK, NUM_MAJOR_TICK);
-
+		
+		//Add accent lines in red to show upper plot is longer time and lower plot is focused on small time period
+		drawAxisAccent(ctxFreqPlot, UPPER_X_ORIGIN, UPPER_Y_ORIGIN, 3, 30, "red");
+		drawAxisAccent(ctxFreqPlot, LOWER_X_ORIGIN, LOWER_Y_ORIGIN, 28, 30, "red");
+		
 		// Draw lines inbetween plots to show lower plot is expanded time of upper plot
 		let startPt = { start: [UPPER_X_ORIGIN, UPPER_Y_ORIGIN], stop: [LOWER_X_ORIGIN, LOWER_Y_ORIGIN - MAX_AMP_AXIS - 10] };
 		let endPt = { start: [UPPER_X_ORIGIN + 3 * PIX_PER_MINOR_TICK, UPPER_Y_ORIGIN], stop: [LOWER_X_ORIGIN + 30 * PIX_PER_MINOR_TICK, LOWER_Y_ORIGIN] };

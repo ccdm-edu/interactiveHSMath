@@ -171,11 +171,24 @@ function drawExpansionLines(twoDCtx, line1, line2, text) {
 	twoDCtx.fillStyle = 'black';
 	twoDCtx.setLineDash([])
 }
+const TRIG_AXIS = 420;  //lenght of X axis
+function drawAxisAccent(twoDCtx, xOrigin, yOrigin, timeEnd, totalTime, color){
+	const END_PT = TRIG_AXIS * timeEnd / totalTime;
+	twoDCtx.beginPath();
+	twoDCtx.moveTo(xOrigin, yOrigin);
+	twoDCtx.lineTo(xOrigin + END_PT, yOrigin);
+    //twoDCtx.setLineDash([5, 10])
+	twoDCtx.strokeStyle = 'red';
+	twoDCtx.lineWidth = 3;
+	twoDCtx.stroke();
+	twoDCtx.lineWidth = 1;  // reset to default
+}
+
 //*** Draw the custom axis for sine with tick marks
 function drawSineAxis(twoDCtx, xOrigin, yOrigin, maxTime, pix_per_minor_tick, num_major_ticks) {
-	const TRIG_AXIS = 420;
 	const MAX_AMP_AXIS = CIRC_RAD + 10;
 	twoDCtx.beginPath();
+	
 	// make x axis
 	twoDCtx.moveTo(xOrigin - TRIG_AXIS / 8, yOrigin);
 	twoDCtx.lineTo(xOrigin + TRIG_AXIS, yOrigin);
