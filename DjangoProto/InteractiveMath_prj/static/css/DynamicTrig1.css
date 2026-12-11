@@ -27,6 +27,7 @@
 	width: 430px; 
 	height: 100px;
 	transform: translateX(-250px); 
+	z-index: 20;  /*children buttons need to be useable when canvas sits on top of them*/
 }
 /* these are the children of CircleValues_DT1 */
 /* these button z-index must outrank the todo/expln box so it can be active */
@@ -34,13 +35,11 @@
 	position: absolute;
 	left: 0px;
 	top: calc(var(--CANVAS_TOP) + 30px);
-	z-index: 20;
 }
 #StartOver_DT1{
 	position: absolute;
 	left: 0px;
 	top: calc(var(--CANVAS_TOP) + 70px);
-	z-index: 20;
 	visibility: hidden;
 }
 #time_DT1{
@@ -108,6 +107,7 @@ means we mus set explicitely.  Need absolute posltion to allow overlap*/
 	 padding-left: 0px;
 	 margin-right: 0px;
 	 padding-right: 0px;
+	 z-index: 10; /*enough to let user hit dots but not enough to prevent button pushing (this canvas overlays button)*/
 }
 /* this is the graph off to the right that needs to be on separate canvas since animations need to 
 clear and redraw at different times than the other canvas  We did position as absolute so if window too small
