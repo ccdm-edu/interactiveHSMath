@@ -80,10 +80,10 @@ document.addEventListener('DOMContentLoaded', () => {
 	thetaSamp[3] = { num: 3, thetaInRad: "(2" + PI + ")" + MULT_DOT + "3/12", angleRadCCW: 3 * Math.PI / 2, moveX: EPSILON, moveY: -EPSILON };
 	thetaSamp[4] = { num: 4, thetaInRad: "(2" + PI + ")" + MULT_DOT + "4/12", angleRadCCW: (4 / 3) * Math.PI, moveX: -3 * EPSILON, moveY: -EPSILON };
 	thetaSamp[5] = { num: 5, thetaInRad: "(2" + PI + ")" + MULT_DOT + "5/12", angleRadCCW: 7 * Math.PI / 6, moveX: -4 * EPSILON, moveY: -EPSILON };
-	thetaSamp[6] = { num: 6, thetaInRad: "(2" + PI + ")" + MULT_DOT + "6/12", angleRadCCW: Math.PI, moveX: -4 * EPSILON, moveY: -EPSILON };
+	thetaSamp[6] = { num: 6, thetaInRad: "(2" + PI + ")" + MULT_DOT + "6/12", angleRadCCW: Math.PI, moveX: -4.3 * EPSILON, moveY: -EPSILON };
 	thetaSamp[7] = { num: 7, thetaInRad: "(2" + PI + ")" + MULT_DOT + "7/12", angleRadCCW: 5 * Math.PI / 6, moveX: -5 * EPSILON, moveY: 0 };
-	thetaSamp[8] = { num: 8, thetaInRad: "(2" + PI + ")" + MULT_DOT + "8/12", angleRadCCW: 2 * Math.PI / 3, moveX: -5 * EPSILON, moveY: 0 };
-	thetaSamp[9] = { num: 9, thetaInRad: "(2" + PI + ")" + MULT_DOT + "9/12", angleRadCCW: Math.PI / 2, moveX: -4.5 * EPSILON, moveY: 1.5 * EPSILON };
+	thetaSamp[8] = { num: 8, thetaInRad: "(2" + PI + ")" + MULT_DOT + "8/12", angleRadCCW: 2 * Math.PI / 3, moveX: -5.4 * EPSILON, moveY: 0.1 * EPSILON };
+	thetaSamp[9] = { num: 9, thetaInRad: "(2" + PI + ")" + MULT_DOT + "9/12", angleRadCCW: Math.PI / 2, moveX: -4.9 * EPSILON, moveY: 1.1 * EPSILON };
 	thetaSamp[10] = { num: 10, thetaInRad: "(2" + PI + ")" + MULT_DOT + "10/12", angleRadCCW: Math.PI / 3, moveX: EPSILON, moveY: EPSILON };
 	thetaSamp[11] = { num: 11, thetaInRad: "(2" + PI + ")" + MULT_DOT + "11/12", angleRadCCW: Math.PI / 6, moveX: EPSILON, moveY: EPSILON };
 
@@ -142,6 +142,10 @@ document.addEventListener('DOMContentLoaded', () => {
 		drawSineAxis(ctxFreqPlot, UPPER_X_ORIGIN, UPPER_Y_ORIGIN, MAX_TIME_SEC, PIX_PER_MINOR_TICK, 4);
 		drawSineAxis(ctxFreqPlot, LOWER_X_ORIGIN, LOWER_Y_ORIGIN, MAX_TIME_SEC / 5, PIX_PER_MINOR_TICK, 4);
 
+		//Add accent lines in red to show upper plot is longer time and lower plot is focused on small time period
+		drawAxisAccent(ctxFreqPlot, UPPER_X_ORIGIN, UPPER_Y_ORIGIN, 2, 12, "red");
+		drawAxisAccent(ctxFreqPlot, LOWER_X_ORIGIN, LOWER_Y_ORIGIN, 2, 2.45, "red");
+		
 		// Sync input components through vanilla layout element mapping properties
 		let $freqSlider = $("#FreqSlider_DT2");
 		currFreq = $freqSlider ? $freqSlider.value : "1";

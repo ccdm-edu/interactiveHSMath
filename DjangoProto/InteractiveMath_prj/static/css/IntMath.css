@@ -876,6 +876,12 @@ button:disabled {
   opacity: 0.5;              /* Fades out the graphic intensity */
 }
 
+/*****************sliders default differently in Chrome and Firefox, *******************************/
+input[type="range"] {
+  width: 130px; /* Set an explicit width */
+  box-sizing: border-box;
+  margin: 0; /* Resets inconsistent default margins */
+}
 
 /********** all pages, arrange the header, the auto demo so they never collide but fit into each other *********/ 
 /* Home Page: Vertical Stack */ 

@@ -149,6 +149,7 @@
 /* unit circle values*/
 #AmpSinCosCircle_DT2{
 	 position: relative;
+	 left: 80px;
 }
 /* this is graph of sine values as functin of time */
 .graphWrapperDT2{
