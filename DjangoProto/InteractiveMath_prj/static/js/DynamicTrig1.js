@@ -372,9 +372,8 @@ document.addEventListener('DOMContentLoaded', () => {
 	//******************************************************** 
 	// User Interaction clicking yellow dots: Start counting time and collecting phase 
 	//******************************************************** 
-	let countTime;
 	let lastFreq = 0; // used for user messages on performance 
-	let timerStarted = false;
+	let timerStarted = false; // used to keep track of when user starts timer to measture period
 	let startInterval;
 	let lastIndexClicked = 0;
 	let accumPhase = 0;
@@ -390,17 +389,18 @@ document.addEventListener('DOMContentLoaded', () => {
 	//******************************************************** 
 	//*** start the timer and stop it on expiration or if user hits 360 degrees of phase 
 	let stopTimerNow = false; // a request 
-	function startFreqMeas() {
+	function startFreqMeas(e) {
 		timerStarted = true; // a state 
-		countTime = 0;
+		let startTime = e.timeStamp;   // millisec using same clock as performance.now
 		let $userNotices = $('#UserNotices_DT1');
 		if ($userNotices) $userNotices.textContent = '';
 
+		//setInterval cannot be used to measure time as it can be preempted by client OS and timing not guaranteed, use only for
+		//updating values but measure time more accurately
 		startInterval = setInterval(function() {
-			countTime++;
 
 			let $timeVal = $('#timeVal_DT1');
-			if ($timeVal) $timeVal.textContent = roundFP(countTime * 0.1, 1).toString();
+			if ($timeVal) $timeVal.textContent = roundFP((performance.now() - startTime)/1000, 1).toString();
 
 			let $theta = $('#theta_DT1');
 			if ($theta) {
@@ -410,8 +410,8 @@ document.addEventListener('DOMContentLoaded', () => {
 					$theta.textContent = String(accumPhase) + '\u00B0';
 				}
 			}
-
-			if ((countTime / 10 == 30) || (stopTimerNow)) { // Assuming EXPIRATION_TIME_SEC = 30
+			let userNotResponding = ( (performance.now() - startTime) >= EXPIRATION_TIME_SEC * 1000);  // times are in ms
+			if (userNotResponding || (stopTimerNow)) { 
 				if (startInterval) clearInterval(startInterval);
 				timerStarted = false;
 				accumPhase = 0;
@@ -428,7 +428,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				prepHelpForUser(numFreqGenSoFar);
 				stopTimerNow = false;
 
-				if (countTime / 10 == 30) {
+				if (userNotResponding) {
 					let expireModalEl = $('#expiremodal');
 					if (expireModalEl) {
 						// Framework-free Native HTML5 Dialog Launch API replaces Bootstrap Modals
@@ -450,7 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
 					freqMeasured.shift();
 				}
 
-				let currFreq = 10 / countTime;
+				let currFreq = 1000 / (performance.now() - startTime);
 				freqMeasured.push(roundFP(currFreq, 4));
 				minColorInd = MAX_FREQ - freqMeasured.length;
 
@@ -489,9 +489,9 @@ document.addEventListener('DOMContentLoaded', () => {
 				lastFreq = currFreq;
 				accumPhase = 0;
 				drawPlots();
-				showUserPeriod(countTime / 10);
+				showUserPeriod( (performance.now() - startTime)/1000 );  // time in seconds
 			}
-		}, 100);
+		}, 200);
 	}
 
 	//******************************************************** 
@@ -501,7 +501,10 @@ document.addEventListener('DOMContentLoaded', () => {
 	const RADIUS_VECTOR_COLOR = "green";
 
 	let mainCircleEl = $("#AmpSinCosCircle_DT1");
-	(mainCircleEl)?.on('click', (e) => {
+	(mainCircleEl)?.on('pointerdown', (e) => {
+            // Only filter multi-touch / secondary buttons on real hardware events, will allow autodemo events through
+            if (e.isTrusted && (!e.isPrimary || e.button !== 0)) return;  
+			    	
 			let $firstHelpText = $('#FirstHelp_DT1');
 			if ($firstHelpText) $firstHelpText.style.visibility = "hidden";
 
@@ -509,8 +512,10 @@ document.addEventListener('DOMContentLoaded', () => {
 			let pos;
 
 			if (e instanceof CustomEvent) {
+				//Autodemo triggered this
 				pos = { x: e.detail.xVal, y: e.detail.yVal };
-				} else if (e instanceof PointerEvent) {
+				} 
+			else if (e instanceof PointerEvent) {
 					// user clicked on the circle
 					pos = {
 					  x: e.clientX - rect.left,
@@ -601,7 +606,7 @@ document.addEventListener('DOMContentLoaded', () => {
 					} else {
 						if (0 == ind) {
 							if (!timerStarted) {
-								startFreqMeas();
+								startFreqMeas(e);  //send the event so we can get exact time
 							}
 							accumPhase = 0;
 							lastIndexClicked = ind;
@@ -748,7 +753,8 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[0],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
 						}
 					},
 					{
@@ -757,7 +763,8 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[1],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
 						}
 					},
 					{
@@ -766,7 +773,8 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[2],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
 						}
 					},
 					{
@@ -775,7 +783,8 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[3],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
 						}
 					},
 					{
@@ -784,7 +793,8 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[4],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
 						}
 					},
 					{
@@ -793,7 +803,8 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[5],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
 						}
 					},
 					{
@@ -802,7 +813,8 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[6],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
 						}
 					},
 					{
@@ -811,7 +823,8 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[7],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
 						}
 					},
 					{
@@ -820,7 +833,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[8],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -829,7 +844,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[9],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -838,7 +855,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[10],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -847,7 +866,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[11],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -856,7 +877,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[0],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 				]
@@ -878,7 +901,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[0],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -887,7 +912,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[2],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -896,7 +923,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[4],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -905,7 +934,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[6],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -914,7 +945,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[8],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -923,7 +956,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[10],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -932,7 +967,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[0],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 
@@ -955,7 +992,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[0],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -964,7 +1003,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[3],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -973,7 +1014,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[6],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -982,7 +1025,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[9],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -991,7 +1036,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[0],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 
@@ -1014,7 +1061,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[0],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -1023,7 +1072,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[4],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -1032,7 +1083,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[8],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 					{
@@ -1041,7 +1094,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						{
 							xyCoord: littleDotCenter[0],
 							canvas: circleDotsCanvas,
-							waitTimeMillisec: 1000
+							waitTimeMillisec: 1000,
+							eventType: "pointerdown"
+							
 						}
 					},
 

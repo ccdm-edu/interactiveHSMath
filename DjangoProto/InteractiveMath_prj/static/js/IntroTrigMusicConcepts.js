@@ -225,9 +225,10 @@ document.addEventListener('DOMContentLoaded', () => {
 	const MIN_PERIOD_MS = 500; 
 	//using vanilla js to ensure timing is as accurate as possible
 	document.getElementById("UserMeasuresFrequency").addEventListener('pointerdown', function(e){
-			 // Ignore secondary fingers, palm brushes, or multi-touch events
-        	if (e.isPrimary === false) return;
-        	let now = e.timeStamp;
+        	// Ignore multi-touch / secondary fingers AND right/middle mouse clicks
+  			if (!e.isPrimary || e.button !== 0) return;
+  			
+        	let now = e.timeStamp; 
 	        // Ignore hardware switch bounce / impossible sub-50ms double triggers
 	        if (numTimesClicked > 0 && (now - lastClickTime) < MIN_PERIOD_MS) {
 	            console.warn(`Ignored bounce/rogue event (${(now - lastClickTime).toFixed(1)}ms) from ${e.pointerType}`);

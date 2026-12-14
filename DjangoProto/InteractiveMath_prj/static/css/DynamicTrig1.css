@@ -14,7 +14,7 @@
 */
 /* create global var for this html */
 :root{
-	--CANVAS_TOP: 0px;
+	--CANVAS_TOP: 10px;
 	--GRAPH_LABEL_TOP: 0px;
 	--OFFSET_VALUES: 15px;
 }
@@ -94,7 +94,7 @@ means we mus set explicitely.  Need absolute posltion to allow overlap*/
 #UnitCircleAndGraphCanvas{
 	position: relative;
 	left: 0px;
-	top: -100px;
+	top: -80px;
 	height: 650px;  
 	width: 1000px;
 	transform: translateX(40px); 
@@ -151,8 +151,8 @@ it won't shove this to below the unit circle-- off to side prods user to expand 
 	font-family: Arial;
 	font-size: 15px;
 	font-weight: bold;
-	left: 110px;
-	top: -280px; 
+	left: 105px;
+	top: 308px; 
 	z-index: 10;
 	visibility: visible;
 	animation-name: showFirstBlinkyHelp;

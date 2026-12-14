@@ -649,8 +649,15 @@ class AutoDemoWithCanvas extends AutoDemo {
 			$demoCursor.style.left = screenX + 'px';
 			$demoCursor.style.top = screenY + 'px';
 		}
-
-		const clickCanvasPt = new CustomEvent('click', { detail: { xVal: xyPt.x, yVal: xyPt.y }, bubbles: true });
+   
+        let clickCanvasPt = null;
+		if (segmentParams.eventType === "pointerdown"){
+			//When we want to measure time precisely, need this eventtype
+			clickCanvasPt = new CustomEvent('pointerdown', { detail: { xVal: xyPt.x, yVal: xyPt.y }, bubbles: true });
+		} else {
+			//default is "click" event
+			clickCanvasPt = new CustomEvent('click', { detail: { xVal: xyPt.x, yVal: xyPt.y }, bubbles: true });
+		}
 		segmentParams.canvas.dispatchEvent(clickCanvasPt);
 	}
 	//------------------------------------------------------------------------------------
@@ -671,7 +678,6 @@ class AutoDemoWithCanvas extends AutoDemo {
 		switch (activity.segmentActivity) {
 			case ("CLICK_ON_CANVAS"):
 				temp = setTimeout(function() {
-					//if (nextItemStartTime > nextItemBeginTime && ctxDemoCanvas.ctx) {
 					if (ctxDemoCanvas.ctx) {
 						ctxDemoCanvas.ctx.putImageData(annotatePlot, 0, 0);
 					}

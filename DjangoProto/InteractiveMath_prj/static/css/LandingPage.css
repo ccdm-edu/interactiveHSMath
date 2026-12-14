@@ -266,7 +266,7 @@ h2.inline-title {
     justify-content: flex-start; /* Pushes both items to the very top */
     align-items: center;      /* or flex-start if you want them left-aligned */
     height: 400px;            /* fixed height */
-    width: 100%;
+    width: 700px;
     padding-top: 0;           /* Ensure no padding is pushing them down */
 }	
 
