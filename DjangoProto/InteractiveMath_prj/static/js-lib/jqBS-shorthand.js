@@ -74,10 +74,42 @@ const $$ = (selector, context = document) => {
 function extendElement(el) {
 	if (!el || el._sugarized) return el;
 
+	// need to save event so "off" can undo it later,preventing multiple calls
 	el.on = (events, callback, options) => {
-		events.split(' ').forEach(event => el.addEventListener(event, callback, options));
+		el._listeners = el._listeners || {};
+
+		events.split(' ').forEach(eventStr => {
+			const [event, namespace] = eventStr.split('.');
+			el._listeners[event] = el._listeners[event] || [];
+
+			// Save the callback and namespace so .off() can find it later
+			el._listeners[event].push({ callback, namespace, options });
+			el.addEventListener(event, callback, options);
+		});
+
 		return el;
 	};
+
+	el.off = (events) => {
+		if (!el._listeners) return el;
+
+		events.split(' ').forEach(eventStr => {
+			const [event, namespace] = eventStr.split('.');
+			if (!el._listeners[event]) return;
+
+			// Filter out matching listeners and remove them from the DOM
+			el._listeners[event] = el._listeners[event].filter(item => {
+				const isMatch = !namespace || item.namespace === namespace;
+				if (isMatch) {
+					el.removeEventListener(event, item.callback, item.options);
+				}
+				return !isMatch; // Keep non-matching listeners
+			});
+		});
+
+		return el;
+	};
+
 
 	// No more infinite call stack loops on click
 	el.click = (callback) => {
@@ -198,7 +230,7 @@ function extendElement(el) {
 
 	el.find = (selector) => $(selector, el);
 	el.findAll = (selector) => $$(selector, el);
-	
+
 	//Used primarily for buttons
 	el.disable = () => {
 		el.disabled = true;
@@ -209,9 +241,9 @@ function extendElement(el) {
 		el.disabled = false;
 		return el; // Keeps the shim chainable
 	};
-	
-	
-	
+
+
+
 
 	el._sugarized = true;
 	return el;
