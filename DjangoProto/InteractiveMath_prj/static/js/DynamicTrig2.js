@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	const HALF_AXIS = 150; // Assuming CIRC_RAD = 100 + AXIS_OVERLAP = 30
 	const UNIT_CIRC = 120;
-	const CIRC_X0 = 210;
+	const CIRC_X0 = 200;
 	const CIRC_Y0 = 170;
 	
 	// keep a snapshot of drawing before user interation, need to go back to it on change
